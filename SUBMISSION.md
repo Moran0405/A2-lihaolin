@@ -39,9 +39,11 @@
 
 Brief 的 Submissions 部分要求四样东西，目前文件夹里都没有：
 
-- [ ] **GitHub 仓库**：文件夹里没有 `.git`，也就是说从来没有提交记录。Brief
-      明确说"没有适当的进度记录会不及格"。至少现在要 `git init`、commit、push，
-      并把 tutor 和 unit assessor 加为 collaborator（私有库）。
+- [x] **GitHub 仓库**：已建好私有仓库
+      <https://github.com/Moran0405/A2-lihaolin>，`main` 分支上有 4 个按 Part 分组的
+      提交（Parts 1–2、Parts 6–7、八段演示、文档）。**还差**：在
+      Settings → Collaborators 里把 tutor 和 unit assessor 加为 collaborator
+      （需要他们的 GitHub 用户名）。
 - [ ] **WakaTime 报告**：`A2-lihaolin-WakaTime.png/jpg/pdf`，需要从 WakaTime
       后台导出。`.wakatime-project` 已经配好了，但报告本身不在文件夹里。
 - [ ] **视频**：≤ 5 分钟，讲四个 OOP 支柱和集合选择，上传到 SCU OneDrive 后把
@@ -49,6 +51,25 @@ Brief 的 Submissions 部分要求四样东西，目前文件夹里都没有：
 - [ ] **zip 包**：`A2-lihaolin.zip`（项目根目录的上一层）。我打了一个当前版本，
       但如果之后再改代码，记得重新打包。
 - [ ] **Blackboard comments**：GitHub 链接、视频链接、WakaTime 附件、GenAI 声明。
+
+---
+
+### 关于这台机器上的 git 推送
+
+`github.com:443` 在这台机器上被 DNS 指到了一个连不上的 IP（`20.247.166.64`），
+但 `ssh.github.com:443` 是通的，所以仓库的 `origin` 配成了：
+
+```
+ssh://git@ssh.github.com:443/Moran0405/A2-lihaolin.git
+```
+
+并在仓库里设了 `core.sshCommand`，使用刚生成的 deploy key
+`C:\Users\Moran\.ssh\a2_lihaolin`（已加到仓库 Settings → Deploy keys，只有这个仓库的
+写权限）。以后在 VS Code 里点 Push 或命令行 `git push` 都能直接推，不用再登录。
+
+- 想撤销这把 key：仓库 Settings → Deploy keys → 删除
+  `a2-lihaolin deploy key (port 443)`。
+- 换电脑推送：重新生成 key 并添加，或改用 HTTPS + Personal Access Token。
 
 ---
 
